@@ -72,6 +72,7 @@ interface InfoPanelProps {
   fieldTripStops: FieldTripStop[];
   onAddFieldTripStop: (stop: FieldTripStop) => void;
   onOpen3DStage?: (countyName: string) => void;
+  onOpenBibliographicModal?: (county: CountyRecord) => void;
 }
 
 const GoldenChartSkeleton: React.FC = () => (
@@ -101,6 +102,7 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
   fieldTripStops,
   onAddFieldTripStop,
   onOpen3DStage,
+  onOpenBibliographicModal,
 }) => {
   const { language, locale, t, tData } = useTranslation();
   const [activeTab, setActiveTab] = useState<'narrative' | 'census' | 'live'>(
@@ -230,13 +232,28 @@ export const InfoPanel: React.FC<InfoPanelProps> = ({
           </div>
         </dl>
 
-        {/* Bilingual Historical Audio-Guide Widget (Web Speech API) */}
-        <AudioNarratorWidget
-          script={narrationScript}
-          contextKey={`county-${county.fips}`}
-          compact={true}
-          label={t.infoPanel.audioGuideLabel}
-        />
+        {/* Bilingual Historical Audio-Guide Widget + Bibliographic Dossier Button */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex-1 min-w-[180px]">
+            <AudioNarratorWidget
+              script={narrationScript}
+              contextKey={`county-${county.fips}`}
+              compact={true}
+              label={t.infoPanel.audioGuideLabel}
+            />
+          </div>
+
+          {onOpenBibliographicModal && (
+            <button
+              type="button"
+              onClick={() => onOpenBibliographicModal(county)}
+              title={t.infoPanel.bibliographicDossierTitle}
+              className="border border-[#D4AF37]/50 bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#D4AF37] text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+            >
+              <span>{t.infoPanel.bibliographicDossierBtn}</span>
+            </button>
+          )}
+        </div>
 
         {/* 3-Tab Switcher: 📜 Historical Dossier | 📊 Census & Industry | 📡 Live Overview */}
         <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#09111E]/90 border border-slate-700/70">

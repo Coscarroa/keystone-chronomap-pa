@@ -149,6 +149,9 @@ export const UI_TRANSLATIONS = {
       foundedYearLabel: 'Year Founded',
       countySeatLabel: 'County Seat',
       audioGuideLabel: 'Audio Guide',
+      bibliographicDossierBtn: '📚 Bibliographic Dossier',
+      bibliographicDossierTitle:
+        'Open Historical & Bibliographic Archival Record (APA Citations)',
       tabNarrative: '📜 Historical Dossier',
       tabCensus: '👥 Demographics',
       tabLive: '📡 Live Overview',
@@ -625,6 +628,25 @@ export const UI_TRANSLATIONS = {
       closeBtn: 'Close',
       closeAria: 'Close creator contact modal',
     },
+    bibliographyModal: {
+      recordTitle: (name: string) =>
+        `${name} County Historical & Bibliographic Record`,
+      switchCountyAria: 'Select another Pennsylvania county archival record',
+      metaFounded: 'Founded (Exact Date)',
+      metaParentCounty: 'Parent County (Origin)',
+      metaCountySeat: 'County Seat',
+      metaEtymology: 'Name Origin (Etymology)',
+      sec1HistoricalTitle: '1. Historical Context & Significance',
+      listenDossierBtn: 'Listen',
+      sec2ChronologyTitle: '2. Key Local Chronological Milestones',
+      sec3SourcesTitle: '3. Documentary Sources & Citable Bibliography',
+      sec3SourcesSubtitle:
+        'Formatted academic references ready for school, university, and historical research papers:',
+      copyApaBtn: '📋 Copy Citation (APA)',
+      citationCopied: '✓ Citation Copied!',
+      printDossierBtn: '🖨️ Print Dossier / Save PDF',
+      closeBtn: 'Close Dossier',
+    },
   },
   es: {
     header: {
@@ -758,6 +780,9 @@ export const UI_TRANSLATIONS = {
       foundedYearLabel: 'Año de Fundación',
       countySeatLabel: 'Sede (County Seat)',
       audioGuideLabel: 'Audio-Guía',
+      bibliographicDossierBtn: '📚 Ficha Bibliográfica',
+      bibliographicDossierTitle:
+        'Abrir Ficha Histórica y Bibliográfica con Citas APA',
       tabNarrative: '📜 Relato Histórico',
       tabCensus: '👥 Demografía',
       tabLive: '📡 Datos Actuales',
@@ -1238,6 +1263,25 @@ export const UI_TRANSLATIONS = {
       supportLink: 'Apoyar este proyecto educativo',
       closeBtn: 'Cerrar',
       closeAria: 'Cerrar ventana de contacto del creador',
+    },
+    bibliographyModal: {
+      recordTitle: (name: string) =>
+        `Expediente Histórico y Bibliográfico de ${name} County`,
+      switchCountyAria: 'Cambiar a otro condado de Pensilvania',
+      metaFounded: 'Fecha de Fundación',
+      metaParentCounty: 'Condado Matriz (Origen)',
+      metaCountySeat: 'Sede del Condado',
+      metaEtymology: 'Origen del Nombre (Etimología)',
+      sec1HistoricalTitle: '1. Contexto e Importancia Histórica',
+      listenDossierBtn: 'Escuchar',
+      sec2ChronologyTitle: '2. Cronología Local Destacada',
+      sec3SourcesTitle: '3. Fuentes Documentales y Bibliografía Citable',
+      sec3SourcesSubtitle:
+        'Referencias académicas formateadas listas para copiar en trabajos escolares, universitarios o de investigación:',
+      copyApaBtn: '📋 Copiar Cita (APA)',
+      citationCopied: '✓ ¡Cita Copiada!',
+      printDossierBtn: '🖨️ Imprimir Ficha / Guardar PDF',
+      closeBtn: 'Cerrar Expediente',
     },
   },
 };

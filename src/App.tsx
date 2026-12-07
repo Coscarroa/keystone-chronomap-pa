@@ -42,6 +42,7 @@ import AtlasIndexAndSourcesModal, {
   DirectAtlasModuleId,
 } from './components/AtlasIndexAndSourcesModal';
 import CreatorContactModal from './components/CreatorContactModal';
+import CountyBibliographicModal from './components/CountyBibliographicModal';
 import KeystoneAIAssistant from './components/KeystoneAIAssistant';
 import Footer from './components/Footer';
 import {
@@ -227,6 +228,8 @@ export default function App() {
   const [isAtlasIndexModalOpen, setIsAtlasIndexModalOpen] =
     useState<boolean>(false);
   const [isCreatorContactOpen, setIsCreatorContactOpen] =
+    useState<boolean>(false);
+  const [isBibliographicModalOpen, setIsBibliographicModalOpen] =
     useState<boolean>(false);
   const [isComicEncyclopediaOpen, setIsComicEncyclopediaOpen] =
     useState<boolean>(false);
@@ -976,6 +979,10 @@ export default function App() {
                   setEncyclopediaInitialMode('3d_stage');
                   setIsComicEncyclopediaOpen(true);
                 }}
+                onOpenBibliographicModal={(targetCounty) => {
+                  setSelectedCounty(targetCounty);
+                  setIsBibliographicModalOpen(true);
+                }}
               />
 
               {/* DOCKED LEFT DRAWER 4: My Field Trips (GPS Route Planner) */}
@@ -1037,6 +1044,14 @@ export default function App() {
             onClose={() => setIsCatalogOpen(false)}
             onSelectCounty={(county) => handleSelectCounty(county)}
             activeEra={activeEra}
+          />
+
+          {/* 67-County Historical & Bibliographic Archival Record Modal (APA Citations) */}
+          <CountyBibliographicModal
+            isOpen={isBibliographicModalOpen}
+            county={selectedCounty}
+            onClose={() => setIsBibliographicModalOpen(false)}
+            onSelectCounty={(county) => setSelectedCounty(county)}
           />
 
           {/* Module 3: Public Domain Vintage Maps Gallery & Viewer Modal */}
